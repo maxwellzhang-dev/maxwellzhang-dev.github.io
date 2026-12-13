@@ -58,7 +58,9 @@ await t('grep path',   async () => (await type('grep -r RAG experience')).includ
 
 // --- misc ---
 await t('bad cmd',     async () => (await type('nope')).includes('zsh:'));
-await t('alias cv',    async () => (await type('cv')).includes('Mediacorp'));
+await t('cv link',     async () => (await type('cv')).includes('PDF'));
+await t('summary',     async () => { const o = await type('summary'); return o.includes('Mediacorp') && o.includes('content-compliance-agent') && o.includes('PDF'); });
+await t('projects 6',  async () => (await type('ls projects')).includes('neetcode-gpt.md'));
 await t('theme list',  async () => /default/.test(await type('theme')));
 await t('theme set',   async () => { await type('theme green'); return (await p.locator('html').getAttribute('data-phosphor')) === 'green'; });
 await t('theme bad',   async () => /unknown|未知/.test(await type('theme pink')));

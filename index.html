@@ -12,7 +12,7 @@
 <meta property="og:description" content="Zhang Dingpu — AI engineer working on agents, RAG, post-training and model evaluation. Open to roles in Singapore, Hong Kong and mainland China; graduating Jul 2027.">
 <meta name="twitter:card" content="summary">
 
-<title>dingpu@ntu</title>
+<title>Zhang Dingpu 张鼎溥</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@500;600&display=swap">
@@ -711,10 +711,67 @@
     ]);
   }
 
+  var CCA = "https://github.com/maxwellzhang-dev/content-compliance-agent";
+  var CLM = "https://github.com/maxwellzhang-dev/contract-lifecycle-management";
+  var NDT = "https://github.com/maxwellzhang-dev/ntu-digital-twin";
+  var NGPT = "https://github.com/maxwellzhang-dev/neetcode-gpt";
+  function code(u) { return ' <a href="' + u + '" target="_blank" rel="noopener">' + L("code", "代码") + "</a>"; }
+
+  function projectCompliance() {
+    return entry("content-compliance-agent", L("Python · public · independent prototype", "Python · 公开 · 独立原型"), [
+      L('A policy Q&amp;A agent for a media compliance desk: describe an ad or attach the image or video, and it returns a verdict, the clauses behind it and the fixes. Low-confidence answers go to a human review queue.',
+        '面向媒体合规审核的政策问答 Agent：描述一条广告，或直接上传图片、视频，返回结论、依据条款和整改建议；置信度低的答案转人工审核队列。'),
+      L('LightRAG hybrid graph-vector retrieval, a vision pass for images and video frames, Azure OpenAI structured outputs, and three confidence signals (logprobs, semantic entropy, groundedness). Held-out eval: 100% retrieval recall@5, 90% verdict accuracy. Policy corpus is fictional sample text.' + code(CCA),
+        'LightRAG 图-向量混合检索；图片和视频帧先过视觉模型；Azure OpenAI 结构化输出；三种置信度信号（logprobs、语义熵、groundedness）。留出集评测：检索 recall@5 100%，结论准确率 90%。政策库为虚构样例文本。' + code(CCA))
+    ]);
+  }
+
+  function projectCLM() {
+    return entry("contract-lifecycle-management", L("Python · Next.js · public", "Python · Next.js · 公开"), [
+      L('Clause: a contract lifecycle management prototype. Azure OpenAI extracts contract metadata with field-level confidence for human review; approvals, obligations, invoices and Excel reports run on top.',
+        'Clause：合同全生命周期管理原型。Azure OpenAI 抽取合同字段并给出逐字段置信度，由人工确认；之上是审批流、履约义务、发票和 Excel 报表。'),
+      L('AI review against a legal clause playbook, a portfolio assistant over contract records, and LightRAG search across document text. FastAPI + Next.js, Entra ID sign-in, Teams notifications.' + code(CLM),
+        'AI 按法务条款手册审查合同；跨合同的组合问答助手；基于 LightRAG 的合同全文检索。FastAPI + Next.js，支持 Entra ID 登录和 Teams 通知。' + code(CLM))
+    ]);
+  }
+
+  function projectTwin() {
+    return entry("ntu-digital-twin", L("TypeScript · public", "TypeScript · 公开"), [
+      L('A 3D digital twin of the NTU campus: live LTA bus GPS, NEA haze, rain and lightning, facility status, and Google Photorealistic 3D Tiles. Adapted from the NUS digital twin workshop.' + code(NDT),
+        'NTU 校园 3D 数字孪生：LTA 实时公交 GPS、NEA 雾霾/降雨/雷电数据、设施开放状态，以及 Google 真实感 3D 瓦片。改编自 NUS 数字孪生工作坊。' + code(NDT))
+    ]);
+  }
+
+  function projectGPT() {
+    return entry("neetcode-gpt", L("Python · public", "Python · 公开"), [
+      L('A GPT built from scratch: BPE tokenizer, attention, multi-head and grouped-query attention, KV cache, training loop and text generation, assembled from my NeetCode ML course submissions.' + code(NGPT),
+        '从零实现的 GPT：BPE 分词、注意力、多头与分组查询注意力、KV Cache、训练循环和文本生成，由我在 NeetCode ML 课程中提交的代码组装而成。' + code(NGPT))
+    ]);
+  }
+
   CMD.projects = function () {
-    return projectReporting() + projectMedical() + '<p class="dim">' +
-      L("Most of the rest is employer work and lives behind an NDA. Ask me about it — the architecture travels even when the code does not.",
-        "其余多为雇主项目，受保密约定限制。架构可以聊，代码不能给。") + "</p>";
+    return projectCompliance() + projectCLM() + projectReporting() + projectTwin() + projectGPT() + projectMedical() + '<p class="dim">' +
+      L("Employer work stays behind an NDA. Ask me about it — the architecture travels even when the code does not.",
+        "雇主项目受保密约定限制。架构可以聊，代码不能给。") + "</p>";
+  };
+
+  /* cv: the PDF, in the page's language. summary: everything on one screen,
+     for readers who will not type a second command. */
+  CMD.cv = function () {
+    var href = L("cv/Zhang_Dingpu_CV.pdf", "cv/Zhang_Dingpu_CV_zh.pdf");
+    return '<div style="margin-top:8px"><a href="' + href + '" target="_blank" rel="noopener" download>' +
+      L("Download CV (PDF)", "下载简历（PDF）") + "</a></div>" +
+      '<div class="dim">' + L("中文简历: type zh, then cv.", "English CV: type en, then cv.") + "</div>";
+  };
+
+  CMD.summary = function () {
+    function h(t) { return '<div class="accent" style="margin:14px 0 4px">## ' + t + "</div>"; }
+    return CMD.whoami() + CMD.about() +
+      h(L("experience", "工作经历")) + CMD.experience() +
+      h(L("projects", "项目")) + CMD.projects() +
+      h(L("skills", "技能")) + CMD.skills() +
+      h(L("education", "教育")) + CMD.education() +
+      h(L("contact", "联系方式")) + CMD.contact() + CMD.cv();
   };
 
   CMD.contact = function () {
@@ -763,8 +820,13 @@
       "experience": d(exp),
       "education":  d(edu),
       "skills.md":  f(CMD.skills, "2026-09"),
-      "projects":   d({ "project-reporting-builder.md": f(projectReporting, "2026-09"),
+      "projects":   d({ "content-compliance-agent.md": f(projectCompliance, "2026-10"),
+                        "contract-lifecycle-management.md": f(projectCLM, "2026-11"),
+                        "project-reporting-builder.md": f(projectReporting, "2026-09"),
+                        "ntu-digital-twin.md": f(projectTwin, "2026-10"),
+                        "neetcode-gpt.md": f(projectGPT, "2026-10"),
                         "medical-agent-prototype.md": f(projectMedical, "2026-08") }),
+      "cv.pdf":     f(function () { return CMD.cv(); }, "2026-12"),
       "contact.md": f(CMD.contact, "2026-09")
     });
     SIZES = {};
@@ -1205,6 +1267,8 @@
       skills:     ["skills",                L("Tools and frameworks.", "工具与框架。")],
       projects:   ["projects",              L("What is public.", "公开的项目。")],
       contact:    ["contact",               L("Email, LinkedIn, GitHub.", "邮箱、领英、GitHub。")],
+      cv:         ["cv",                    L("Download the CV as a PDF.", "下载 PDF 简历。")],
+      summary:    ["summary",               L("Everything on one screen.", "一屏看完全部内容。")],
       timeline:   ["timeline",              L("The career arc as ASCII.", "职业轨迹图。")],
       neofetch:   ["neofetch",              L("The obligatory one.", "终端标配，必须有。")],
       zh:         ["zh",                    L("Switch the page to Chinese.", "把页面切换到中文。")],
@@ -1278,7 +1342,8 @@
         return '<span class="cmdref">' + c + "</span>";
       }).join("") + "</div>";
     }
-    return row(["whoami", "about", "experience", "education", "skills", "projects", "contact"]) +
+    return row(["summary", "cv"]) +
+      row(["whoami", "about", "experience", "education", "skills", "projects", "contact"]) +
       row(["timeline", "neofetch", "theme", L("zh", "en")]) +
       '<p class="dim" style="margin:10px 0 0">' +
         '<span class="cmdref">man &lt;command&gt;</span>&nbsp;&nbsp;' +
@@ -1321,7 +1386,7 @@
   /* ---------- shell ---------- */
 
   var ALIASES = {
-    cv: "experience", resume: "experience", work: "experience", "?": "help",
+    resume: "cv", "简历": "cv", all: "summary", "全部": "summary", work: "experience", "?": "help",
     dir: "ls", ll: "ls", "历史": "history",
     "关于": "about", "经历": "experience", "教育": "education", "技能": "skills",
     "项目": "projects", "联系": "contact", "帮助": "help", "时间线": "timeline",
@@ -1330,9 +1395,9 @@
 
   var PATH_CMDS = { ls: 1, cd: 1, cat: 1, tree: 1, grep: 1 };
 
-  var NAMES = ["about", "cat", "cd", "clear", "contact", "education", "en", "experience",
+  var NAMES = ["about", "cat", "cd", "clear", "contact", "cv", "education", "en", "experience",
                "grep", "head", "help", "history", "ls", "man", "neofetch", "projects",
-               "pwd", "skills", "sort", "tail", "theme", "timeline", "tree", "uniq",
+               "pwd", "skills", "sort", "summary", "tail", "theme", "timeline", "tree", "uniq",
                "vim", "wc", "whoami", "zh"];
 
   var screen  = document.getElementById("screen");
@@ -1691,6 +1756,7 @@
       '<div class="cmdline">' + prompt + '<span class="typed">' + esc(cmd) + "</span></div>" +
       (out ? '<div class="out">' + out + "</div>" : "");
     history.appendChild(block);
+    if (head === "summary") pinTop = block;
   }
 
   function echoAbort(text) {
@@ -1702,11 +1768,16 @@
   }
 
   function sync() { mirror.textContent = input.value; }
-  function toBottom() { screen.scrollTop = screen.scrollHeight; }
+  /* summary is long: show it from its first line, not its last. */
+  var pinTop = null;
+  function toBottom() {
+    if (pinTop) { screen.scrollTop += pinTop.getBoundingClientRect().top - screen.getBoundingClientRect().top - 8; pinTop = null; return; }
+    screen.scrollTop = screen.scrollHeight;
+  }
 
   /* ---------- chips + boot ---------- */
 
-  var CHIPS = ["help", "tree", "experience", "skills", "timeline", "neofetch", "contact"];
+  var CHIPS = ["summary", "cv", "projects", "experience", "skills", "help", "contact"];
 
   function drawHints() {
     hints.innerHTML = '<span class="lead">' + L("Try:", "试试：") + "</span>" +
@@ -1727,7 +1798,8 @@
     render(L("cat about.txt", "cat about.txt"), CMD.about());
     var note = document.createElement("div");
     note.className = "block dim";
-    note.innerHTML = L('Type <span class="cmdref">help</span> for the rest, or <span class="cmdref">tree</span> to see how it is laid out — it is a real directory tree, so <span class="cmdref">cd</span>, <span class="cmdref">ls</span> and <span class="cmdref">cat</span> work.',
+    note.innerHTML = L('In a hurry? <span class="cmdref">summary</span> shows everything on one screen, <span class="cmdref">cv</span> downloads the PDF.<br>', '赶时间的话：<span class="cmdref">summary</span> 一屏看完，<span class="cmdref">cv</span> 下载简历。<br>') +
+                     L('Type <span class="cmdref">help</span> for the rest, or <span class="cmdref">tree</span> to see how it is laid out — it is a real directory tree, so <span class="cmdref">cd</span>, <span class="cmdref">ls</span> and <span class="cmdref">cat</span> work.',
                        '输入 <span class="cmdref">help</span> 看全部命令，或 <span class="cmdref">tree</span> 看目录结构 —— 这是一棵真的目录树，<span class="cmdref">cd</span>、<span class="cmdref">ls</span>、<span class="cmdref">cat</span> 都能用。');
     history.appendChild(note);
     drawHints();
