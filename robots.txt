@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maxwellzhang-dev.github.io/sitemap.xml
