@@ -147,10 +147,12 @@ await t('en back',      async () => { await type('en'); return /NANYANG/i.test(a
 // --- window chrome ---
 await t('zoom',     async () => { await p.locator('#btnZoom').click(); await p.waitForTimeout(150); return await p.locator('.shell').evaluate(e => e.classList.contains('zoomed')); });
 await t('unzoom',   async () => { await p.locator('#btnZoom').click(); await p.waitForTimeout(150); return !(await p.locator('.shell').evaluate(e => e.classList.contains('zoomed'))); });
-await t('minimise', async () => { await p.locator('#btnMin').click(); await p.waitForTimeout(150); return await p.locator('.window').evaluate(e => e.classList.contains('mini')); });
-await t('restore',  async () => { await p.locator('#btnMin').click(); await p.waitForTimeout(150); return !(await p.locator('.window').evaluate(e => e.classList.contains('mini'))); });
-await t('close',    async () => { await p.locator('#btnClose').click(); await p.waitForTimeout(150); return await p.locator('body').evaluate(e => e.classList.contains('closed-mode')); });
-await t('reopen',   async () => { await p.locator('#reopen').click(); await p.waitForTimeout(150); return !(await p.locator('body').evaluate(e => e.classList.contains('closed-mode'))); });
+// Minimise and close follow macOS since b66c2bf: the window genies into the Dock
+// (320 ms), the Dock thumbnail restores it, and close leaves the app in the Dock.
+await t('minimise', async () => { await p.locator('#btnMin').click(); await p.waitForTimeout(600); return await p.locator('.shell').evaluate(e => e.classList.contains('mini')); });
+await t('restore',  async () => { await p.locator('#dockMini').click(); await p.waitForTimeout(600); return !(await p.locator('.shell').evaluate(e => e.classList.contains('mini'))); });
+await t('close',    async () => { await p.locator('#btnClose').click(); await p.waitForTimeout(300); return await p.locator('body').evaluate(e => e.classList.contains('no-window')); });
+await t('reopen',   async () => { await p.locator('#dockApp').click(); await p.waitForTimeout(600); return !(await p.locator('body').evaluate(e => e.classList.contains('no-window'))) && (await p.locator('#history .block').count()) >= 3; });
 const dragEdge = async (sel, dx, dy) => {
   const b = await p.locator(sel).boundingBox();
   await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
@@ -217,6 +219,7 @@ await m.goto(file); await m.waitForTimeout(500);
 await t('mobile boots',  async () => (await m.locator('#history .block').count()) >= 3);
 await t('mobile fits',   async () => await m.evaluate(() => document.body.getBoundingClientRect().height <= window.innerHeight + 1));
 await t('chips on screen',async () => await m.locator('.hints').evaluate(e => e.getBoundingClientRect().bottom <= window.innerHeight + 1));
+await t('dock clear of chips', async () => await m.evaluate(() => document.querySelector('.hints').getBoundingClientRect().bottom <= document.getElementById('dock').getBoundingClientRect().top));
 await t('screen scrolls',async () => await m.locator('.screen').evaluate(e => e.scrollHeight > e.clientHeight));
 await t('no page scroll',async () => await m.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1));
 await t('no h-scroll',   async () => await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));

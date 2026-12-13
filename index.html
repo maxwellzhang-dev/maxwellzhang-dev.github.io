@@ -417,7 +417,8 @@
   }
 
   @media (max-width: 560px) {
-    body { font-size: 13px; padding: 8px; }
+    /* keep the Dock's bottom clearance, or it sits on top of the chips */
+    body { font-size: 13px; padding: 8px 8px calc(8px + 64px); }
     .kv { grid-template-columns: 1fr; gap: 0; }
     .kv dt { color: var(--key); margin-top: 7px; }
     .kv dt:first-child { margin-top: 0; }
