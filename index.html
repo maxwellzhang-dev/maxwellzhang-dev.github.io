@@ -757,9 +757,10 @@
   }
 
   function projectGPT() {
+    var demo = ' <a href="https://maxwellzhang-dev.github.io/neetcode-gpt/" target="_blank" rel="noopener">' + L("demo", "演示") + "</a>";
     return entry("neetcode-gpt", L("Python · public", "Python · 公开"), [
-      L('A GPT built from scratch: BPE tokenizer, attention, multi-head and grouped-query attention, KV cache, training loop and text generation, assembled from my NeetCode ML course submissions.' + code(NGPT),
-        '从零实现的 GPT：BPE 分词、注意力、多头与分组查询注意力、KV Cache、训练循环和文本生成，由我在 NeetCode ML 课程中提交的代码组装而成。' + code(NGPT))
+      L('A GPT built from scratch while completing the NeetCode ML course: attention, KV cache and training loop in PyTorch. I trained an 824K-parameter version on Shakespeare, and it runs in your browser. Visualization adapted from Transformer Explainer.' + demo + code(NGPT),
+        '跟随 NeetCode 机器学习课程从零实现的 GPT，用 PyTorch 写了注意力、KV Cache 和训练循环。用莎士比亚文本训练了一个 82 万参数的版本，可以直接在浏览器里运行。可视化界面改编自 Transformer Explainer。' + demo + code(NGPT))
     ]);
   }
 
@@ -838,7 +839,7 @@
                         "contract-lifecycle-management.md": f(projectCLM, "2026-11"),
                         "project-reporting-builder.md": f(projectReporting, "2026-09"),
                         "ntu-digital-twin.md": f(projectTwin, "2026-10"),
-                        "neetcode-gpt.md": f(projectGPT, "2026-10"),
+                        "neetcode-gpt.md": f(projectGPT, "2026-12"),
                         "medical-agent-prototype.md": f(projectMedical, "2026-08") }),
       "cv.pdf":     f(function () { return CMD.cv(); }, "2026-12"),
       "contact.md": f(CMD.contact, "2026-09")
