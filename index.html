@@ -718,13 +718,6 @@
     ]);
   }
 
-  function projectMedical() {
-    return entry("medical-agent-prototype", L("TypeScript · public", "TypeScript · 公开"), [
-      L('An independent reimplementation of the clinical-agent architecture: intake, memory, and a rules-before-model safety layer. <a href="' + GH + '" target="_blank" rel="noopener">github.com/maxwellzhang-dev</a>',
-        '独立重写的临床 Agent 架构：问诊、记忆，以及「规则先于模型」的安全层。<a href="' + GH + '" target="_blank" rel="noopener">github.com/maxwellzhang-dev</a>')
-    ]);
-  }
-
   var CCA = "https://github.com/maxwellzhang-dev/content-compliance-agent";
   var CLM = "https://github.com/maxwellzhang-dev/contract-lifecycle-management";
   var NDT = "https://github.com/maxwellzhang-dev/ntu-digital-twin";
@@ -735,8 +728,8 @@
     return entry("content-compliance-agent", L("Python · public · independent prototype", "Python · 公开 · 独立原型"), [
       L('A policy Q&amp;A agent for a media compliance desk: describe an ad or attach the image or video, and it returns a verdict, the clauses behind it and the fixes. Low-confidence answers go to a human review queue.',
         '面向媒体合规审核的政策问答 Agent：描述一条广告，或直接上传图片、视频，返回结论、依据条款和整改建议；置信度低的答案转人工审核队列。'),
-      L('LightRAG hybrid graph-vector retrieval, a vision pass for images and video frames, Azure OpenAI structured outputs, and three confidence signals (logprobs, semantic entropy, groundedness). Held-out eval: 100% retrieval recall@5, 90% verdict accuracy. Policy corpus is fictional sample text.' + code(CCA),
-        'LightRAG 图-向量混合检索；图片和视频帧先过视觉模型；Azure OpenAI 结构化输出；三种置信度信号（logprobs、语义熵、groundedness）。留出集评测：检索 recall@5 100%，结论准确率 90%。政策库为虚构样例文本。' + code(CCA))
+      L('LightRAG hybrid graph-vector retrieval, a vision pass for images and video frames, Azure OpenAI structured outputs, and three confidence signals (logprobs, semantic entropy, groundedness). Held-out eval (28 cases): 100% retrieval recall@5, 92.9% verdict accuracy (26/28). Policy corpus is fictional sample text.' + code(CCA),
+        'LightRAG 图-向量混合检索；图片和视频帧先过视觉模型；Azure OpenAI 结构化输出；三种置信度信号（logprobs、语义熵、groundedness）。留出集评测（28 条）：检索 recall@5 100%，结论准确率 92.9%（26/28）。政策库为虚构样例文本。' + code(CCA))
     ]);
   }
 
@@ -765,7 +758,7 @@
   }
 
   CMD.projects = function () {
-    return projectCompliance() + projectCLM() + projectReporting() + projectTwin() + projectGPT() + projectMedical() + '<p class="dim">' +
+    return projectCompliance() + projectCLM() + projectReporting() + projectTwin() + projectGPT() + '<p class="dim">' +
       L("Employer work stays behind an NDA. Ask me about it — the architecture travels even when the code does not.",
         "雇主项目受保密约定限制。架构可以聊，代码不能给。") + "</p>";
   };
@@ -839,8 +832,7 @@
                         "contract-lifecycle-management.md": f(projectCLM, "2026-11"),
                         "project-reporting-builder.md": f(projectReporting, "2026-09"),
                         "ntu-digital-twin.md": f(projectTwin, "2026-10"),
-                        "neetcode-gpt.md": f(projectGPT, "2026-12"),
-                        "medical-agent-prototype.md": f(projectMedical, "2026-08") }),
+                        "neetcode-gpt.md": f(projectGPT, "2026-12") }),
       "cv.pdf":     f(function () { return CMD.cv(); }, "2026-12"),
       "contact.md": f(CMD.contact, "2026-09")
     });
